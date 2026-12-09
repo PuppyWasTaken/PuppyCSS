@@ -321,6 +321,16 @@ const EXTENSIONS = [
       { label: 'Firefox', href: 'https://addons.mozilla.org/en-US/firefox/addon/puppys-pals-jai-chat-pets/' },
       { label: 'GitHub', href: 'https://github.com/PuppyWasTaken/Puppys-JanitorAI-Chat-Pets' }
     ]
+  },
+    {
+    title: "Puppy's Source Code + Personality Helper",
+    description: 'Cleans up the HTML Editor & Personality/Scenario Markdown',
+    image: 'assets/extensions/source-code-demo.png',
+    links: [
+      { label: 'Chrome Store', href: 'https://chromewebstore.google.com/detail/puppys-janitorai-source-h/kojanolagdnbnpallcgjkenkjacfgpmg' },
+      { label: 'Firefox', href: 'https://addons.mozilla.org/en-US/firefox/addon/puppy-s-jai-sourcecode-helper/' },
+      { label: 'GitHub', href: 'https://github.com/PuppyWasTaken/JAI-Char-Source-Code-Helper' }
+    ]
   }
 ];
 
