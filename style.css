@@ -136,7 +136,9 @@ em { font-style: italic; }
   width: auto;
   bottom: auto;
 }
-
+@media screen and (max-width:710px){
+.persona{mask: linear-gradient(to bottom, black, transparent) intersect, linear-gradient(to left, black, transparent);}
+}
 
 .btn {
   display: inline-flex;
