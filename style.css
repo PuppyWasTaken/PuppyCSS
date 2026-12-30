@@ -1582,34 +1582,45 @@ html { background: #21393b; }
 .terms-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 
 /* page transitions and yeah hopefully smooth */ 
-@media(prefers-reduced-motion: no-preference){
-@view-transition{
-	navigation:auto;
-}
-::view-transition-group(page){
-	animation-duration:600ms;
-	animation-timing-function:ease-in;
-}
-::view-transition-new(page){
-	animation-name:slide-enter;
-}
-::view-transition-old(page){
-	animation-name:slide-out;
-}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 
-main{
-  view-transition-name: page;
-}
+  .site-header {
+    view-transition-name: site-header;
+  }
 
-@keyframes slide-out{
-	to{
-		translate:-100vw;
-	}
-}
-@keyframes slide-enter{
-	from{
-		translate:100vw;
-	}
-}
+  .site-footer {
+    view-transition-name: site-footer;
+  }
+
+  ::view-transition-group(site-header),
+  ::view-transition-group(site-footer),
+  ::view-transition-new(site-header),
+  ::view-transition-new(site-footer) {
+    animation: none;
+  }
+
+  ::view-transition-old(site-header),
+  ::view-transition-old(site-footer) {
+    display: none;
+  }
+
+  ::view-transition-old(root) {
+    animation: 600ms ease-in both slide-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 600ms ease-in both slide-enter;
+  }
+
+  @keyframes slide-out {
+    to { translate: -100vw; }
+  }
+
+  @keyframes slide-enter {
+    from { translate: 100vw; }
+  }
 }
 
