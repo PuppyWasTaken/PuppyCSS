@@ -1580,3 +1580,36 @@ html { background: #21393b; }
 .gallery-sheet .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 .process-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 .terms-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+
+/* page transitions and yeah hopefully smooth */ 
+@media(prefers-reduced-motion: no-preference){
+@view-transition{
+	navigation:auto;
+}
+::view-transition-group(page){
+	animation-duration:600ms;
+	animation-timing-function:ease-in;
+}
+::view-transition-new(page){
+	animation-name:slide-enter;
+}
+::view-transition-old(page){
+	animation-name:slide-out;
+}
+
+main{
+  view-transition-name: page;
+}
+
+@keyframes slide-out{
+	to{
+		translate:-100vw;
+	}
+}
+@keyframes slide-enter{
+	from{
+		translate:100vw;
+	}
+}
+}
+
